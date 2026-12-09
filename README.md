@@ -80,7 +80,7 @@ W = sqrt(sigma2/2)*(randn(M,L) + 1j*randn(M,L));
 Y = A*S + W;
 ```
 
-## Classical Beamformer
+## 1. Classical Beamformer
 
 The classical beamformer estimates the spatial power spectrum by projecting the received measurements onto each candidate steering vector:
 
@@ -102,7 +102,7 @@ P_{\mathrm{BF}}(\theta_k)=
 \hat{\mathbf{R}}_x\mathbf{a}(\theta_k)
 $$
 
-2. ISTA — Iterative Shrinkage-Thresholding Algorithm
+## 2. ISTA — Iterative Shrinkage-Thresholding Algorithm
 
 ISTA formulates DOA estimation as a joint sparse recovery problem:
 
@@ -122,7 +122,7 @@ $$
 
 The mixed norm promotes row-wise sparsity, enforcing a common angular support across snapshots.
 
-## ISTA Iteration
+ISTA Iteration
 
 Initialize $\mathbf{S}^{(0)}=\mathbf{0}$.
 
