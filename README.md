@@ -17,7 +17,7 @@ Instead of simulating the full FMCW radar chain, we use a narrowband random comp
 | Element spacing | $d$ | $\lambda/2$ |
 | Number of targets | $K$ | 2 |
 | Target angles | $\theta_k$ | $-15^\circ, -5^\circ$ |
-| Number of snapshots | $L$ | 32 |
+| Number of snapshots | $L$ | 20 |
 | Power per source | $p_k$ | 1 |
 | Angular search interval | | $[-60^\circ,60^\circ]$ |
 | Angular grid spacing | $\Delta\theta$ | $0.1^\circ$ |
