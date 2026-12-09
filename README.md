@@ -19,7 +19,7 @@ Instead of simulating the full FMCW radar chain, we use a narrowband random comp
 | Target angles | $\theta_k$ | $-15^\circ, -5^\circ$ |
 | Number of snapshots | $L$ | 20 |
 | Power per source | $p_k$ | 1 |
-| Angular search interval | | $[-60^\circ,60^\circ]$ |
+| Angular search interval | | $[-90^\circ,90^\circ]$ |
 | Angular grid spacing | $\Delta\theta$ | $0.1^\circ$ |
 
 The ULA elements are located at $x_m=md$, for $m=0,\ldots,M-1$. Angles are measured relative to array broadside. All default values are configurable.
