@@ -79,3 +79,83 @@ sigma2 = p*10^(-SNR_dB/10);
 W = sqrt(sigma2/2)*(randn(M,L) + 1j*randn(M,L));
 Y = A*S + W;
 ```
+
+1. Classical Beamformer
+
+The classical beamformer estimates the spatial power spectrum by projecting the received measurements onto each candidate steering vector:
+
+$$
+P_{\mathrm{BF}}(\theta_k)=
+\frac{1}{NM^2}\sum_{n=1}^{N}
+|\mathbf{a}^{H}(\theta_k)\mathbf{x}_n|^2
+$$
+
+Equivalently, using the sample covariance matrix:
+
+$$
+\hat{\mathbf{R}}_x=\frac{1}{N}\mathbf{X}\mathbf{X}^{H}
+$$
+
+$$
+P_{\mathrm{BF}}(\theta_k)=
+\frac{1}{M^2}\mathbf{a}^{H}(\theta_k)
+\hat{\mathbf{R}}_x\mathbf{a}(\theta_k)
+$$
+
+2. ISTA — Iterative Shrinkage-Thresholding Algorithm
+
+ISTA formulates DOA estimation as a joint sparse recovery problem:
+
+$$
+\hat{\mathbf{S}}=
+\arg\min_{\mathbf{S}}
+\frac{1}{2}|\mathbf{X}-\mathbf{A}\mathbf{S}|F^2
++\lambda|\mathbf{S}|{2,1}
+$$
+
+where $\lambda$ is the regularization parameter and
+
+$$
+|\mathbf{S}|{2,1}=
+\sum{k=1}^{K}\sqrt{\sum_{n=1}^{N}|S_{k,n}|^2}
+$$
+
+The mixed norm promotes row-wise sparsity, enforcing a common angular support across snapshots.
+
+ISTA Iteration
+
+Initialize $\mathbf{S}^{(0)}=\mathbf{0}$.
+
+Gradient descent step:
+
+$$
+\mathbf{Z}^{(t)}=\mathbf{S}^{(t)}
+-\eta\mathbf{A}^{H}
+(\mathbf{A}\mathbf{S}^{(t)}-\mathbf{X})
+$$
+
+where the step size is
+
+$$
+\eta=\frac{1}{|\mathbf{A}^{H}\mathbf{A}|_2}
+$$
+
+Group soft-thresholding step:
+
+$$
+\mathbf{S}{k,:}^{(t+1)}=
+\left(1-\frac{\eta\lambda}
+{|\mathbf{Z}{k,:}^{(t)}|2}\right)+
+\mathbf{Z}_{k,:}^{(t)}
+$$
+
+where $(x)_+=\max(0,x)$, with zero-norm rows mapped to zero.
+
+The resulting spatial power spectrum is
+
+$$
+P_{\mathrm{ISTA}}(\theta_k)=
+\frac{1}{N}\sum_{n=1}^{N}|\hat{S}_{k,n}|^2
+$$
+
+For $N=1$, the formulation reduces to standard single-snapshot ISTA with $\ell_1$ regularization.
