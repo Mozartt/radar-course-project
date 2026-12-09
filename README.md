@@ -80,7 +80,7 @@ W = sqrt(sigma2/2)*(randn(M,L) + 1j*randn(M,L));
 Y = A*S + W;
 ```
 
-1. Classical Beamformer
+## Classical Beamformer
 
 The classical beamformer estimates the spatial power spectrum by projecting the received measurements onto each candidate steering vector:
 
@@ -122,7 +122,7 @@ $$
 
 The mixed norm promotes row-wise sparsity, enforcing a common angular support across snapshots.
 
-ISTA Iteration
+## ISTA Iteration
 
 Initialize $\mathbf{S}^{(0)}=\mathbf{0}$.
 
