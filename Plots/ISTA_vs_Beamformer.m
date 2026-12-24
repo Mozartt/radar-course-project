@@ -6,7 +6,7 @@ rng(42);
 theta_true = [-10, -5];
 theta_grid = -90:0.25:90;
 
-M = 8;                  % Number of array elements
+M = 20;                  % Number of array elements
 d = 0.5;                % Element spacing in wavelengths
 N = 20;                 % Number of snapshots
 D = length(theta_true); % Number of sources
@@ -47,11 +47,11 @@ max_iter = 20000;
 figure;
 hold on;
 
-plot(theta_grid, spectrum_ista, 'b', 'LineWidth', 1.5);
-plot(theta_grid, spectrum_bf, 'r', 'LineWidth', 1.5);
+plot(sind(theta_grid), spectrum_ista, 'b', 'LineWidth', 1.5);
+plot(sind(theta_grid), spectrum_bf, 'r', 'LineWidth', 1.5);
 
 % Ground-truth DOAs
-xline(theta_true, '--k', 'LineWidth', 1.5);
+xline(sind(theta_true), '--k', 'LineWidth', 1.5);
 
 grid on;
 xlabel('Angle (degrees)');
@@ -60,7 +60,7 @@ title('ISTA vs Classical Beamformer');
 legend('ISTA', 'Beamformer', 'True DOAs', 'Location', 'best');
 
 ylim([-60 5]);
-xlim([-25 10]);
+%xlim([min(sind(theta_true))-0.1 max(sind(theta_true))+0.1]);
 hold off;
 
 %% Plot convergence
