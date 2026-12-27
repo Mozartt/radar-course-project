@@ -14,7 +14,7 @@ function [spectrum] = beamformer(X, theta_grid, d)
 
     % Construct ULA steering matrix
     m = (0:M-1).';
-    A = exp(-1j * 2*pi*d*m*sind(theta_grid(:).'));
+    A = exp(1j * 2*pi*d*m*sind(theta_grid(:).'));
     A = A / sqrt(M);
 
     % Project received signals onto steering vectors
