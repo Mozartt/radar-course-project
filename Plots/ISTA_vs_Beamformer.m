@@ -36,7 +36,7 @@ X = X_clean + W;
 
 %% Multi-snapshot ISTA
 lambda_max = max(vecnorm(A' * X, 2, 2));
-lambda = 0.01 * lambda_max;
+lambda = 0.05 * lambda_max;
 max_iter = 20000;
 
 [s_ista, spectrum_ista, cost] = ISTA(X, A, lambda, max_iter);
