@@ -1,6 +1,6 @@
 # Progress notes
 
-Last updated: 2026-12-30. Branch: `haggai/bf-resolution`.
+Last updated: 2026-12-30. All work is on `main`.
 
 The plan is in [performance_check_plan.md](performance_check_plan.md). Tags: **[Itzik]** = lecturer's suggestion, **[Haggai]** = Haggai's refinement or addition.
 
@@ -26,13 +26,13 @@ The plan is in [performance_check_plan.md](performance_check_plan.md). Tags: **[
 | 1. Dynamic range [Itzik] | ⚠️ `generate_signal` supports relative powers, no script uses it yet |
 | 1. Paired seeds for BF and ISTA [Haggai] | ✅ Both methods use the same `X` |
 | 2. Manual detection threshold [Itzik] | ❌ The Monte-Carlo script uses top-2 peaks plus an angle tolerance |
-| 3. 180°/M rule, M = 8/16/32/64 [Itzik] | ⚠️ Script written on this branch, **not run yet** |
+| 3. 180°/M rule, M = 8/16/32/64 [Itzik] | ⚠️ Script written, **not run yet** |
 | 3. Simple rule vs measured, off-broadside [Haggai] | ⚠️ Same script, **not run yet** |
 | 3. ISTA sweep for each M [Haggai] | ❌ Not started. Can reuse `ISTA_angular_resolution_MC.m` with M as input |
 | 4. 1D only [Itzik] | ✅ |
 | 5. Extensions | ❌ Not started |
 
-## New on this branch
+## New: beamformer resolution vs M (Haggai)
 ### `Plots/Beamformer_resolution_vs_M.m` (Haggai, section 3)
 - Sweeps M = 8, 16, 32, 64, with d = λ/2.
 - Compares four resolution measures:
@@ -42,6 +42,10 @@ The plan is in [performance_check_plan.md](performance_check_plan.md). Tags: **[
   - Measured two-target resolution, with the pair centred at 0°, 30° and 60°.
 - **Measured resolution:** two equal-power, uncorrelated targets, no noise, many snapshots (the average spectrum). The separation goes up in 0.05° steps until the two are resolved. **Resolved** means the two highest peaks are each within Δ/2 of a target, and there's a dip of at least 3 dB between them.
 - **Outputs:** a printed table, the PSF for every M, resolution vs M (log-log), and the two-target spectrum at the limit.
+- **Figures are saved to `docs/figures/`** (set `save_figures = false` to skip):
+  - `bf_psf_vs_M.png`
+  - `bf_resolution_vs_M.png`
+  - `bf_two_targets_at_limit.png`
 - Uses `beamformer.m` unchanged. Needs `findpeaks` (Signal Processing Toolbox). Run it from `Plots/`.
 - **Status: not run yet** (MATLAB license was unavailable in the environment where it was written).
 - **Expected results, by hand:**
@@ -54,7 +58,7 @@ The plan is in [performance_check_plan.md](performance_check_plan.md). Tags: **[
 - **More antennas give a narrower main lobe, but the first sidelobe stays at −13.3 dB.** This matters for the dynamic-range test and for choosing the manual threshold.
 - **The PSF nulls are not blind angles.** A target at a null is seen at full strength.
 
-## To align before merging
+## To align between the scripts
 The scripts differ in these settings. Agree on one choice for each, or results from different scripts can't be compared.
 
 1. **SNR definition.** `generate_signal` scales the noise to the *total* received signal power. The README defines σ² *per source* (σ² = p·10^(−SNR/10)). With 2 targets they differ by about 3 dB.
@@ -68,11 +72,11 @@ The scripts differ in these settings. Agree on one choice for each, or results f
 4. **Default M.** README: 8. Monte-Carlo script: 20. Fixed-angles script: 32. PSF script: 8 and 20.
 5. **Resolution criterion.**
    - Monte-Carlo script: top-2 peaks within Δ/2, no dip check.
-   - This branch: the same, plus a 3 dB dip.
+   - `Beamformer_resolution_vs_M.m`: the same, plus a 3 dB dip.
    - Itzik asked for a manual threshold.
 
    Pick one, or report both and explain the difference.
-6. **Snapshots and noise.** The Monte-Carlo script uses L = 1 at 20 dB. With one snapshot, the two echoes add coherently, so the result depends on their relative phase. This branch is noise-free with many snapshots, the best case for BF. State this when the curves are shown together.
+6. **Snapshots and noise.** The Monte-Carlo script uses L = 1 at 20 dB. With one snapshot, the two echoes add coherently, so the result depends on their relative phase. `Beamformer_resolution_vs_M.m` is noise-free with many snapshots, the best case for BF. State this when the curves are shown together.
 7. **Monte-Carlo trials.** 50 trials gives about ±7% uncertainty on each probability point. Use 200 or more for the final plots.
 
 ## Small cleanups (not urgent)
@@ -84,4 +88,4 @@ The scripts differ in these settings. Agree on one choice for each, or results f
 ## Next steps
 1. Haggai: run `Beamformer_resolution_vs_M.m` and check the numbers against the expected values above.
 2. Make `ISTA_angular_resolution_MC.m` a function of (SNR, M, power ratio, L), so that the SNR, M and dynamic-range sweeps are short loops around it.
-3. Settle the points in "To align before merging", then merge this branch into `main`.
+3. Settle the points in "To align between the scripts".

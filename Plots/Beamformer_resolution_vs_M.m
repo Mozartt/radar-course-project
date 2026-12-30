@@ -30,6 +30,10 @@ theta_grid = -90:grid_spacing:90;
 sep_step = 0.05;             % Separation sweep step (degrees)
 max_sep = 60;                % Stop the sweep here (degrees)
 
+save_figures = true;         % Save the figures as PNG files
+% docs/figures in the repo, found from this script's location (Plots/)
+fig_dir = fullfile(fileparts(mfilename('fullpath')), '..', 'docs', 'figures');
+
 %% Resolution vs M
 num_M = numel(M_values);
 num_c = numel(centers);
@@ -78,7 +82,7 @@ for i = 1:num_M
 end
 
 %% Figure 1: PSF for every M
-figure; hold on; grid on;
+fig_psf = figure; hold on; grid on;
 colors = lines(num_M);
 for i = 1:num_M
     plot(theta_grid, psf(:,i), 'Color', colors(i,:), 'LineWidth', 1.5);
@@ -90,7 +94,7 @@ title('Beamformer PSF, target at 0^\circ');
 legend(compose('M = %d', M_values), 'Location', 'northeast');
 
 %% Figure 2: resolution vs M
-figure; hold on; grid on;
+fig_res = figure; hold on; grid on;
 plot(M_values, simple_rule, 'k--o', 'LineWidth', 1.5, 'DisplayName', '180/M (simple rule)');
 plot(M_values, rayleigh, 'g--^', 'LineWidth', 1.5, 'DisplayName', 'Rayleigh (first null), 0^\circ');
 plot(M_values, hpbw_theory, ':', 'Color', [0.5 0.5 0.5], 'LineWidth', 1.5, ...
@@ -107,7 +111,7 @@ title(sprintf('Beamformer resolution vs M (d = %g\\lambda, %g dB dip)', d, dip_d
 legend('Location', 'northeast');
 
 %% Figure 3: two-target spectrum at the measured limit (broadside)
-figure;
+fig_two = figure;
 for i = 1:num_M
     M = M_values(i);
     m = (0:M-1).';
@@ -122,6 +126,17 @@ for i = 1:num_M
     title(sprintf('M = %d, separation %.2f^\\circ', M, res_meas(1,i)));
 end
 sgtitle('Two targets at the resolution limit (broadside)');
+
+%% Save figures
+if save_figures
+    if ~exist(fig_dir, 'dir')
+        mkdir(fig_dir);
+    end
+    exportgraphics(fig_psf, fullfile(fig_dir, 'bf_psf_vs_M.png'), 'Resolution', 200);
+    exportgraphics(fig_res, fullfile(fig_dir, 'bf_resolution_vs_M.png'), 'Resolution', 200);
+    exportgraphics(fig_two, fullfile(fig_dir, 'bf_two_targets_at_limit.png'), 'Resolution', 200);
+    fprintf('Figures saved to %s\n', fig_dir);
+end
 
 %% Local functions
 function tf = is_resolved_dip(P, theta_grid, theta_true, dip_dB)
