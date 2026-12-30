@@ -42,10 +42,11 @@ The plan is in [performance_check_plan.md](performance_check_plan.md). Tags: **[
   - Measured two-target resolution, with the pair centred at 0°, 30° and 60°.
 - **Measured resolution:** two equal-power, uncorrelated targets, no noise, many snapshots (the average spectrum). The separation goes up in 0.05° steps until the two are resolved. **Resolved** means the two highest peaks are each within Δ/2 of a target, and there's a dip of at least 3 dB between them.
 - **Outputs:** a printed table, the PSF for every M, resolution vs M (log-log), and the two-target spectrum at the limit.
-- **Figures are saved to `docs/figures/`** (set `save_figures = false` to skip):
-  - `bf_psf_vs_M.png`
-  - `bf_resolution_vs_M.png`
-  - `bf_two_targets_at_limit.png`
+- **Results are saved to `docs/`** (set `save_results = false` to skip):
+  - [`bf_resolution_table.md`](bf_resolution_table.md): the summary table (all resolution measures for each M, plus measured / Rayleigh)
+  - `figures/bf_psf_vs_M.png`
+  - `figures/bf_resolution_vs_M.png`
+  - `figures/bf_two_targets_at_limit.png`
 - Uses `beamformer.m` unchanged. Needs `findpeaks` (Signal Processing Toolbox). Run it from `Plots/`.
 - **Status: not run yet** (MATLAB license was unavailable in the environment where it was written).
 - **Expected results, by hand:**
